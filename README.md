@@ -61,4 +61,4 @@ licenses and attributions; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 TTWVR belongs to its author. Follow the original mod's distribution terms.
 NVIDIA SDKs and runtime DLLs remain separate dependencies under NVIDIA's terms.
 
-Experimental: [author frame generation and RT on Proton](docs/author-fg-rt-experiment.md) has simulated-headset results and an opt-in shared-image layer. Physical WiVRn validation is pending; the normal installer is unchanged.
+Experimental: [RT and author frame generation on Proton](https://github.com/ethanfel/ttwvr-linux/releases/tag/fg-rt-experimental-v0.1.0) now have a downloadable shared-image layer and setup/rollback instructions. Both run on WiVRn/Quest 3; FG has reported split edges and high estimated latency. See the [test results and limitations](docs/author-fg-rt-experiment.md). The normal installer and its defaults are unchanged.

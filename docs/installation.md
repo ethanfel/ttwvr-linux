@@ -96,4 +96,4 @@ Fluorine opens the VR profile and launches Fallout automatically. You can also u
 [Update TTWVR or Proton](maintenance.md#update-an-existing-installation) ·
 [Troubleshooting](troubleshooting.md)
 
-For TTWVR 1.1.9, the tested baseline is **Ray Tracing Off**, **Frame Gen Off**, and **Fov Render 0% (Off)**. The archive defaults enable the latter two; change them in VR Settings for this baseline. Their Linux behavior has not been validated. Update addons separately, including any addon that replaces `NVSE/Plugins/TTWVR/TTWVR.dat`: this resource pack changed in 1.1.9.
+For TTWVR 1.1.9, the tested baseline is **Ray Tracing Off**, **Frame Gen Off**, and **Fov Render 0% (Off)**. The archive defaults enable the latter two; change them in VR Settings for this baseline. [RT and FG are available as separate opt-in experiments](author-fg-rt-experiment.md), with known FG artifacts/latency reports; Fov Render remains outside this validation. Update addons separately, including any addon that replaces `NVSE/Plugins/TTWVR/TTWVR.dat`: this resource pack changed in 1.1.9.

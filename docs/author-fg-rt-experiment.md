@@ -1,6 +1,8 @@
 # TTWVR 1.1.9: experimental author FG and RT on Proton
 
-The author's frame-generation presenter now works in the simulated Linux test through an opt-in shared-image OpenXR layer. The original ray-tracing helper also initializes and applies lighting to both eyes. Physical WiVRn testing is still pending; neither feature is promoted to the stable installation baseline.
+The author's frame-generation presenter works through an opt-in shared-image OpenXR layer. The original ray-tracing helper also initializes and applies lighting to both eyes. Both have now run on a physical WiVRn/Quest 3 headset, with user confirmation. FG still has reported visual artifacts and high estimated latency; neither feature is promoted to the stable installation baseline.
+
+[Download the experimental binary and matching source](https://github.com/ethanfel/ttwvr-linux/releases/tag/fg-rt-experimental-v0.1.0). RT can be enabled separately; the shared-image layer is needed for the tested FG path.
 
 [Build, enable, and disable the experimental layer](../experimental/openxr-shared-images/README.md).
 
@@ -54,9 +56,28 @@ The outdoor RT/FG movement capture includes both eyes on consecutive frames 5895
 
 The capture instrumentation's `fg_presented`/`fg_interpolated` flags describe its disabled internal generator. They do not label frames from the separate author FG presenter. Its counters are retained to establish actual generation.
 
+## Physical headset test, 2026-11-30
+
+WiVRn v26.9-129-g04837ba2 from a custom local build, Quest 3 at 120 Hz, RTX 5090, resolution 200%, DLSS Quality. The user confirmed both RT and FG running. The game logged active head tracking, shared eye-image copies, RT/DXR/Ray Reconstruction initialization and applied eye lighting.
+
+One settled FG+RT interval reported **30.1 real + 88.8 generated frames/s**, with 12 repeated pictures over 25.1 seconds. The helper reported 0.57 ms per generated stereo picture and approximately 56.9 ms from game-frame start to finished picture. Those counters are not an end-to-end motion-to-photon measurement. Other scene/loading intervals were slower.
+
+**Unresolved FG limitations:**
+
+- The user reported slightly split edges on visual elements with FG.
+- WiVRn's estimated motion-to-photon graph was reported around 200–250 ms without FG and sometimes several thousand ms with FG. This is a user observation; an independent measurement of that much physical display delay has not been established.
+- The inspected WiVRn source computes this estimate from tracking request times and sample production times, taking the maximum across requests during its reporting window. It does not directly time the entire rendering/encoding/display chain. Stale tracking data or an excessive requested prediction could inflate the graph; neither has yet been established as the cause here.
+- An additional timestamp-only OpenXR diagnostic was built locally. Its unattended run had invalid headset/controller tracking, so it did not provide a valid FG Off/On comparison. That diagnostic is not in this release.
+
+Use FG Off if its image quality or response is worse for you. RT can remain independently enabled. This release adds compatibility for the author's depth/motion reprojection presenter; it is **not NVIDIA DLSS Frame Generation**, and it does not claim to fix these artifacts or latency reports.
+
+The first physical launch failed because it selected the system WiVRn manifest while the running server was a custom build. Selecting that build's matching manifest fixed the connection. For public installations, set `xr_runtime` in `setup.json` to the matching manifest before preparing/applying the Linux setup; preserve its resolved path so relative library paths refer to the correct installation. Do not copy the JSON alone into a different directory.
+
+Selected counters and observations: [headset evidence](evidence/author-fg-rt-20261130/headset-observations.json). WiVRn calculation: [tracking_control.cpp](https://github.com/WiVRn/WiVRn/blob/master/server/driver/tracking_control.cpp). OpenXR timing contract: [xrEndFrame](https://registry.khronos.org/OpenXR/specs/1.1/man/html/xrEndFrame.html).
+
 ## Remaining validation
 
-- Physical WiVRn streaming, latency, controller response and visual comfort.
+- Resolve the reported FG split edges and high WiVRn latency estimate; measure actual controller response and visual comfort across sessions.
 - Rapid rotation, disocclusion, hands, HUD/text and menu transitions in the headset.
 - Cold-cache RT startup: the tested helper initialized in about 3.4 seconds with available caches. A separate local experiment had needed a longer timeout; this experiment ships no unvalidated timeout patch.
 - Other GPUs, Proton/OpenXR bridges, refresh rates and FSR with FG.

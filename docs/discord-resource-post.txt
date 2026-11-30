@@ -110,4 +110,10 @@ Code: <https://github.com/ethanfel/ttwvr-linux> — original Linux patch code is
 
 Credits: **KUPOkinz**, the **TTW team**, and the developers of **Fluorine, Wine/Proton, DXVK, WiVRn and xrizer**.
 
-**1.1.9:** DLSS and Vulkan FSR passed isolated saved-game stereo/movement checks. For the tested baseline, use Ray Tracing Off, Frame Gen Off and Fov Render 0% (Off). These features have not been validated. Update addons separately, especially any addon supplying TTWVR.dat, which changed in 1.1.9.
+**1.1.9:** DLSS and Vulkan FSR passed isolated saved-game stereo/movement checks. For the tested baseline, use Ray Tracing Off, Frame Gen Off and Fov Render 0% (Off). RT and FG now have an optional experimental package; Fov Render remains outside this validation. Update addons separately, especially any addon supplying TTWVR.dat, which changed in 1.1.9.
+
+**Optional RT + Frame Gen experiment (TTWVR 1.1.9)**
+Both run on WiVRn / Quest 3 with RTX 5090. RT can be used independently. FG needs the additional shared-image layer included below; its source and enable/disable tool are provided.
+Known FG limitations: some split/doubled edges and unusually high WiVRn estimated latency readings. Keep FG Off if it feels or looks worse. This uses the mod author’s frame generator, not NVIDIA DLSS Frame Generation. The standard Linux install defaults are unchanged.
+Download + instructions: <https://github.com/ethanfel/ttwvr-linux/releases/tag/fg-rt-experimental-v0.1.0>
+Results: <https://github.com/ethanfel/ttwvr-linux/blob/main/docs/author-fg-rt-experiment.md>

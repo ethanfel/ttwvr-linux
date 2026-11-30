@@ -2,7 +2,7 @@
 
 This standalone OpenXR layer allows TTWVR 1.1.9's own **Frame Gen** implementation to read shared headset images through the tested Proton bridge. It does not replace the author's renderer, upscaler, or frame-generation algorithm.
 
-**Status: simulated-headset GPU validation passed; physical WiVRn validation pending.** Keep this opt-in and use a separate profile/prefix for testing. The normal installer and its recommended baseline remain unchanged.
+**Status: simulated tests passed; both RT and FG run on WiVRn/Quest 3. FG has reported split edges and high estimated latency, still unresolved.** Keep this opt-in and use a separate profile/prefix for testing. The normal installer and its recommended baseline remain unchanged.
 
 See the [indoor/outdoor test record](../../docs/author-fg-rt-experiment.md) for real/generated/repeated frame counts, stereo previews, limitations, and RT results.
 
@@ -15,6 +15,10 @@ This layer exposes a matching ring of GPU-local D3D11 shared textures. Before re
 It also preserves the caller's initialized D3D11 image headers across the tested Proton bridge's internal-array copy. Unsupported swapchains and initialization failures retain the original-image path. Once proxy images have been exposed, ownership errors return an OpenXR error instead of silently switching image identities mid-session.
 
 The existing Linux full-size DLSS output fallback stays installed. This experiment does not enable the author's previously broken direct-output path.
+
+## Prebuilt package
+
+[Download experimental v0.1.0](https://github.com/ethanfel/ttwvr-linux/releases/tag/fg-rt-experimental-v0.1.0) for the tested 32-bit layer, registration tool, matching source and GPL license. Follow its [quick-start guide](RELEASE-README.md). No game files, author mod binaries, NVIDIA SDKs or NVIDIA runtime DLLs are bundled.
 
 ## Build
 

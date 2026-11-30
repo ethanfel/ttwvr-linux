@@ -1,0 +1,23 @@
+{
+  "user_confirmed": [
+    "RT works in headset",
+    "Frame generation works in headset"
+  ],
+  "user_reported": {
+    "wivrn_motion_to_photons_ms_fg_off": "200\u2013250",
+    "wivrn_motion_to_photons_ms_fg_on": "several thousand",
+    "visual": "edges of visual elements slightly split"
+  },
+  "interpretation": "User-reported estimated tracking latency, not independent end-to-end measurement. Root cause unresolved.",
+  "diagnostic_run": "Timing tracer initialized, but headset/view/action tracking flags remained invalid during initial unattended window; no valid on/off comparison established.",
+  "timestamp": "2026-11-30T20:01:30.593915+01:00",
+  "logged_sample": {
+    "real_fps": 30.1,
+    "generated_fps": 88.8,
+    "seconds": 25.1,
+    "repeated_pictures": 12,
+    "helper_stereo_ms": 0.57,
+    "frame_start_to_finished_picture_ms": 56.9,
+    "note": "Not an end-to-end latency measurement; RT On, DLSS Quality, 200%, Quest 3 120 Hz."
+  }
+}

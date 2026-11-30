@@ -26,7 +26,7 @@
 | Resolution slider | 1.1.3: 100/150/200%; outputs 2944×2208 / 4480×3360 / 5888×4416 in this runtime configuration |
 | Physical author-path image quality | User confirmed good 200% DLSS Quality output with 1.1.3; no controlled sustained headset benchmark |
 | 1.1.4 port | DLSS Quality 200% and FSR Quality 100% passed isolated stereo/movement checks; successful NGX calls for DLSS; subsequent NMC/WiVRn play confirmed by the user |
-| 1.1.9 port | DLSS Quality 200% and Vulkan FSR Quality 100% passed saved-game consecutive stereo and simulated head translation with NMC/LOD; successful per-eye NGX evaluations; physical headset testing pending; Ray Tracing/Frame Gen Off; Fov Render 0% |
+| 1.1.9 port | DLSS Quality 200% and Vulkan FSR Quality 100% passed saved-game consecutive stereo and simulated head translation with NMC/LOD; successful per-eye NGX evaluations; baseline Ray Tracing/Frame Gen Off and Fov Render 0%; [later optional RT/FG headset test](author-fg-rt-experiment.md) works with reported FG artifacts/latency |
 | 1.1.8 port | DLSS Quality 200% and Vulkan FSR Quality 100% passed saved-game consecutive stereo and simulated head translation with NMC/LOD; successful per-eye NGX evaluations; physical headset testing pending; Ray Tracing Off |
 | 1.1.7 port | DLSS Quality 200% and Vulkan FSR Quality 100% passed isolated saved-game stereo/movement checks with NMC/LOD and successful per-eye NGX evaluations; physical 1.1.7 confirmation pending |
 | 1.1.6 port | DLSS Quality 200% and FSR Quality 100% passed isolated consecutive stereo/movement checks with NMC; per-eye NGX success; subsequent NMC/LOD headset play confirmed by the user |

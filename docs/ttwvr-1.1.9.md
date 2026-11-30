@@ -16,9 +16,10 @@ changelog or a claim that every changed helper was tested.
 
 The new INI keys default to **Frame Gen=On** and **Fov Render=65%**.
 This Linux validation used **Frame Gen=Off**, **Fov Render=0% (Off)** and
-**Ray Tracing=Off**. Use these settings for the tested baseline. Frame
-generation, foveated rendering and ray tracing remain unvalidated here;
-adding a bundled runtime DLL does not establish that those features work.
+**Ray Tracing=Off**. Use these settings for the tested baseline. Later
+[optional RT/FG testing](author-fg-rt-experiment.md) demonstrated both on
+WiVRn/Quest 3, with FG edge artifacts and high estimated latency reported.
+Foveated rendering remains outside this validation.
 
 **Check addons that replace `TTWVR.dat`.** The resource pack changed in 1.1.9.
 An older addon can override the entire new pack even if the base mod was
@@ -92,7 +93,7 @@ read-only holster diagnostic was updated to verified 1.1.9 addresses; the
 tests, process-exit/storage-limit fixtures and a live private-game sample
 passed. This does not establish a fix for holster drift or controller behavior.
 
-Physical 1.1.9 WiVRn testing, frame generation, foveated rendering, ray tracing,
-subtitle behavior, multiplayer, voice recognition and long-session/controller
-coverage remain outside this validation. Keep a disabled copy of the previous
+The later [physical RT/FG test](author-fg-rt-experiment.md) is documented separately.
+Foveated rendering, subtitle behavior, multiplayer, voice recognition and
+long-session/controller coverage remain outside this validation. Keep a disabled copy of the previous
 working base mod and its settings for rollback.
