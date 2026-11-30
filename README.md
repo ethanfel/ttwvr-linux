@@ -60,3 +60,5 @@ licenses and attributions; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 TTWVR belongs to its author. Follow the original mod's distribution terms.
 NVIDIA SDKs and runtime DLLs remain separate dependencies under NVIDIA's terms.
+
+Experimental: [author frame generation and RT on Proton](docs/author-fg-rt-experiment.md) has simulated-headset results and an opt-in shared-image layer. Physical WiVRn validation is pending; the normal installer is unchanged.

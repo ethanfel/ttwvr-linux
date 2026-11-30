@@ -1,0 +1,276 @@
+{
+  "date": "2026-11-30",
+  "mod_version": "1.1.9",
+  "gpu": "RTX 5090",
+  "runtime": "Monado simulated HMD, null compositor 90 Hz",
+  "resolution": "200%, DLSS Quality, 2944x2208 render to 5888x4416 per eye",
+  "ttwvr_dll_sha256": "b5340e6c569d4105ea5af8bdb17b4581f0f7dafc0c53dccd5ad91175f0b7027b",
+  "reviewed_layer_sha256": "ae77ab5786d2c6c56a0850e42ac9e4be01206a50b34e6f3ae209d73f043d3333",
+  "notes": [
+    "Stationary timings exclude screenshot captures. FG measurements are presentation rates; use author counters for real/generated/repeated splits.",
+    "The capture-only instrumentation flags fg_presented/fg_interpolated refer to its disabled internal generator, not the separate author FG presenter.",
+    "Paired RT on/off captures used a temporary invisible player in the disposable session to avoid a simulated-camera/body obstruction. No save written.",
+    "Physical headset comfort, streaming, latency, HUD/hands and rapid motion remain unvalidated."
+  ],
+  "samples": {
+    "school-baseline": {
+      "fps": 53.18960325232668,
+      "duration_seconds": 30.058370244980324,
+      "gpu_utilization_percent_mean": 30.448275862068964,
+      "gpu_power_watts_mean": 172.27896551724137,
+      "gpu_memory_mib_mean": 10538.655172413793,
+      "openxr_rate_includes_generated_and_repeated_when_fg_on": true
+    },
+    "school-rt-on": {
+      "fps": 42.92766652103466,
+      "duration_seconds": 30.04218720603967,
+      "gpu_utilization_percent_mean": 30.689655172413794,
+      "gpu_power_watts_mean": 166.98275862068965,
+      "gpu_memory_mib_mean": 14818.034482758621,
+      "openxr_rate_includes_generated_and_repeated_when_fg_on": true
+    },
+    "school-shared-fg": {
+      "fps": 89.90066210970869,
+      "duration_seconds": 31.00126166897826,
+      "gpu_utilization_percent_mean": 39.166666666666664,
+      "gpu_power_watts_mean": 240.445,
+      "gpu_memory_mib_mean": 11418.133333333333,
+      "openxr_rate_includes_generated_and_repeated_when_fg_on": true
+    },
+    "school-shared-fg-cap45": {
+      "fps": 89.96964458577436,
+      "duration_seconds": 30.994938604999334,
+      "gpu_utilization_percent_mean": 26.0,
+      "gpu_power_watts_mean": 166.95633333333333,
+      "gpu_memory_mib_mean": 11412.966666666667,
+      "openxr_rate_includes_generated_and_repeated_when_fg_on": true
+    },
+    "school-shared-fg45-rt": {
+      "fps": 89.93547462016957,
+      "duration_seconds": 30.09310050494969,
+      "gpu_utilization_percent_mean": 34.724137931034484,
+      "gpu_power_watts_mean": 199.2148275862069,
+      "gpu_memory_mib_mean": 15327.896551724138,
+      "openxr_rate_includes_generated_and_repeated_when_fg_on": true
+    },
+    "bigtown-rt-no-fg": {
+      "fps": 27.89001322226968,
+      "duration_seconds": 31.026392423955258,
+      "gpu_utilization_percent_mean": 22.633333333333333,
+      "gpu_power_watts_mean": 122.838,
+      "gpu_memory_mib_mean": 15777.833333333334,
+      "openxr_rate_includes_generated_and_repeated_when_fg_on": true
+    },
+    "bigtown-rt-fg": {
+      "fps": 89.24995170672176,
+      "duration_seconds": 30.980839996016584,
+      "gpu_utilization_percent_mean": 30.333333333333332,
+      "gpu_power_watts_mean": 177.097,
+      "gpu_memory_mib_mean": 16796.8,
+      "openxr_rate_includes_generated_and_repeated_when_fg_on": true
+    }
+  },
+  "consecutive_motion_stereo": [
+    {
+      "mode": "capture_only",
+      "neural_rendering": false,
+      "dlaa": false,
+      "jitter_pixels": [
+        0,
+        0
+      ],
+      "sr_mode": "Off",
+      "fg_interpolated": false,
+      "fg_presented": false,
+      "fg_format": 29,
+      "frame": 58952,
+      "display_time": 766995530873,
+      "layer": 0,
+      "eye": 0,
+      "burst_index": 0,
+      "burst_frames": 2,
+      "readback_after_burst": true,
+      "file_write_async": true,
+      "image_index": 0,
+      "array_slice": 0,
+      "format": 91,
+      "rect": [
+        0,
+        0,
+        5888,
+        4416
+      ],
+      "position": [
+        -0.171357,
+        1.56117,
+        -0.502091
+      ],
+      "orientation": [
+        -0.0105916,
+        -0.0331294,
+        -0.00828235,
+        0.999361
+      ],
+      "fov": [
+        -0.920914,
+        0.920914,
+        0.778764,
+        -0.778764
+      ],
+      "depth_submitted": false,
+      "motion_submitted": false,
+      "synthesis_submitted": false
+    },
+    {
+      "mode": "capture_only",
+      "neural_rendering": false,
+      "dlaa": false,
+      "jitter_pixels": [
+        0,
+        0
+      ],
+      "sr_mode": "Off",
+      "fg_interpolated": false,
+      "fg_presented": false,
+      "fg_format": 29,
+      "frame": 58952,
+      "display_time": 766995530873,
+      "layer": 0,
+      "eye": 1,
+      "burst_index": 0,
+      "burst_frames": 2,
+      "readback_after_burst": true,
+      "file_write_async": true,
+      "image_index": 0,
+      "array_slice": 0,
+      "format": 91,
+      "rect": [
+        0,
+        0,
+        5888,
+        4416
+      ],
+      "position": [
+        -0.108504,
+        1.56017,
+        -0.497909
+      ],
+      "orientation": [
+        -0.0105916,
+        -0.0331294,
+        -0.00828235,
+        0.999361
+      ],
+      "fov": [
+        -0.920914,
+        0.920914,
+        0.778764,
+        -0.778764
+      ],
+      "depth_submitted": false,
+      "motion_submitted": false,
+      "synthesis_submitted": false
+    },
+    {
+      "mode": "capture_only",
+      "neural_rendering": false,
+      "dlaa": false,
+      "jitter_pixels": [
+        0,
+        0
+      ],
+      "sr_mode": "Off",
+      "fg_interpolated": false,
+      "fg_presented": false,
+      "fg_format": 29,
+      "frame": 58953,
+      "display_time": 767062197539,
+      "layer": 0,
+      "eye": 0,
+      "burst_index": 1,
+      "burst_frames": 2,
+      "readback_after_burst": true,
+      "file_write_async": true,
+      "image_index": 1,
+      "array_slice": 0,
+      "format": 91,
+      "rect": [
+        0,
+        0,
+        5888,
+        4416
+      ],
+      "position": [
+        -0.168095,
+        1.55723,
+        -0.501973
+      ],
+      "orientation": [
+        -0.0100471,
+        -0.0312635,
+        -0.00781587,
+        0.99943
+      ],
+      "fov": [
+        -0.920914,
+        0.920914,
+        0.778764,
+        -0.778764
+      ],
+      "depth_submitted": false,
+      "motion_submitted": false,
+      "synthesis_submitted": false
+    },
+    {
+      "mode": "capture_only",
+      "neural_rendering": false,
+      "dlaa": false,
+      "jitter_pixels": [
+        0,
+        0
+      ],
+      "sr_mode": "Off",
+      "fg_interpolated": false,
+      "fg_presented": false,
+      "fg_format": 29,
+      "frame": 58953,
+      "display_time": 767062197539,
+      "layer": 0,
+      "eye": 1,
+      "burst_index": 1,
+      "burst_frames": 2,
+      "readback_after_burst": true,
+      "file_write_async": true,
+      "image_index": 1,
+      "array_slice": 0,
+      "format": 91,
+      "rect": [
+        0,
+        0,
+        5888,
+        4416
+      ],
+      "position": [
+        -0.105226,
+        1.55628,
+        -0.498027
+      ],
+      "orientation": [
+        -0.0100471,
+        -0.0312635,
+        -0.00781587,
+        0.99943
+      ],
+      "fov": [
+        -0.920914,
+        0.920914,
+        0.778764,
+        -0.778764
+      ],
+      "depth_submitted": false,
+      "motion_submitted": false,
+      "synthesis_submitted": false
+    }
+  ],
+  "protected_normal_files_unchanged": 222
+}
