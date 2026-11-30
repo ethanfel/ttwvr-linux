@@ -10,7 +10,7 @@
 ## Before you start
 
 - [ ] Native **Fluorine 0.4.1** can launch your **TTW - Flat** profile; utilities pass, and a save reloads.
-- [ ] A **TTW - VR** profile has one complete, original **TTWVR 1.1.8**, **1.1.7**, **1.1.6**, **1.1.5**, **1.1.4** or **1.1.3** mod enabled.
+- [ ] A **TTW - VR** profile has one complete, original **TTWVR 1.1.9**, **1.1.8**, **1.1.7**, **1.1.6**, **1.1.5**, **1.1.4** or **1.1.3** mod enabled.
 - [ ] Fluorine uses a private prefix and one of the [supported Proton builds](requirements.md#proton).
 - [ ] WiVRn connects to your headset, and the [Linux prerequisites](requirements.md#linux-packages) are installed.
 
@@ -95,3 +95,5 @@ Fluorine opens the VR profile and launches Fallout automatically. You can also u
 [Undo the patch](maintenance.md#roll-back) ·
 [Update TTWVR or Proton](maintenance.md#update-an-existing-installation) ·
 [Troubleshooting](troubleshooting.md)
+
+For TTWVR 1.1.9, the tested baseline is **Ray Tracing Off**, **Frame Gen Off**, and **Fov Render 0% (Off)**. The archive defaults enable the latter two; change them in VR Settings for this baseline. Their Linux behavior has not been validated. Update addons separately, including any addon that replaces `NVSE/Plugins/TTWVR/TTWVR.dat`: this resource pack changed in 1.1.9.

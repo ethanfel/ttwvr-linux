@@ -68,8 +68,8 @@ rewinds.
 
 ## Build a candidate without installing
 
-Use the exact original `TTWVR.dll` from your own 1.1.3, 1.1.4, 1.1.5, 1.1.6, 1.1.7 or 1.1.8 archive.
-The offsets and measurements below describe 1.1.3; see the [1.1.4 audit](ttwvr-1.1.4.md), [1.1.5 audit](ttwvr-1.1.5.md), [1.1.6 audit](ttwvr-1.1.6.md), [1.1.7 audit](ttwvr-1.1.7.md) and [1.1.8 audit](ttwvr-1.1.8.md).
+Use the exact original `TTWVR.dll` from your own 1.1.3, 1.1.4, 1.1.5, 1.1.6, 1.1.7, 1.1.8 or 1.1.9 archive.
+The offsets and measurements below describe 1.1.3; see the [1.1.4 audit](ttwvr-1.1.4.md), [1.1.5 audit](ttwvr-1.1.5.md), [1.1.6 audit](ttwvr-1.1.6.md), [1.1.7 audit](ttwvr-1.1.7.md), [1.1.8 audit](ttwvr-1.1.8.md) and [1.1.9 audit](ttwvr-1.1.9.md).
 
 ```sh
 python3 tools/experimental_author_dlss.py original/TTWVR.dll test/TTWVR.dll
@@ -189,3 +189,5 @@ original. The combined plugin reports multiplayer build `0EB366D1`, versus
 `3CDD4003` for the original. Compatibility with unpatched players is not established.
 
 The [1.1.8 port](ttwvr-1.1.8.md) validates the changed author helper and renderer with saved-game stereo/movement checks and successful per-eye NGX evaluations. Its new Ray Tracing option remains Off and is not validated by this port.
+
+The [1.1.9 port](ttwvr-1.1.9.md) validates the changed author helper with saved-game stereo/movement checks and successful per-eye NGX evaluations. Ray Tracing, Frame Gen and Fov Render remain disabled in this validation.

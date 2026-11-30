@@ -1,5 +1,12 @@
 # Changes
 
+## TTWVR 1.1.9 compatibility — 2026-11-30
+
+- Add exact-hash DLSS/FSR patches and installer checks for the changed helper; the bundled renderer is unchanged. Retain identical outputs for 1.1.3 through 1.1.8.
+- Map status fields individually: verify each field independently from 1.1.8.
+- Validate copied saves with NMC/LOD, consecutive stereo frames, head translation and four successful alternating-eye NGX calls. [Audit and evidence](docs/ttwvr-1.1.9.md).
+- Document the tested baseline: Ray Tracing/Frame Gen Off and Fov Render 0%. These rendering features and physical-headset behavior remain unvalidated. Warn about addons overriding the changed TTWVR.dat resource pack.
+
 ## TTWVR 1.1.8 compatibility — 2026-11-26
 
 - Add exact-hash DLSS/FSR patches and installer checks for the changed helper and bundled renderer. Retain identical outputs for 1.1.3 through 1.1.7.

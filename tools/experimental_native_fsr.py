@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Ethanfel and contributors
 # SPDX-License-Identifier: GPL-3.0-only
-"""Create an EXPERIMENTAL TTWVR 1.1.3/1.1.4/1.1.5/1.1.6/1.1.7/1.1.8 native-Vulkan-FSR candidate.
+"""Create an EXPERIMENTAL TTWVR 1.1.3/1.1.4/1.1.5/1.1.6/1.1.7/1.1.8/1.1.9 native-Vulkan-FSR candidate.
 
 Reads only the exact original DLL, writes a NEW file, and never installs it.
 Includes bundled-DXVK activation, Wine Vulkan lookup, missing FSR startup,
@@ -334,6 +334,56 @@ PATCHES_118 = (('Initialize embedded Vulkan FSR', 6093419, 'e8c786a5ff', 'e900d4
  ('VkBuffer / GetResource', 9366085, '8b8b10390000', 'e916f8ffff90'))
 
 
+# 1.1.9: independently mapped instructions, branches, padding and global references.
+SOURCE_SHA256_119 = '1cffc5d2387d9745cfb5fd52512071bb5b58533e39be7d79ca3a5813d876624d'
+PATCHED_SHA256_119 = '3e9b583ac65dfbfe17b1d01ab4275ac2c79ca0fdcdeeb3b7ab467c9bd8784554'
+PATCHES_119 = (('Initialize embedded Vulkan FSR', 6133303, 'e875eea4ff', 'e904ea0300'),
+ ('FSR startup trampoline',
+  6389824,
+  'cccccccccccccccccccccccccccccccccccccccccccccccccccccc',
+  'e8bbacffffe8000000005988814e527d01e85b04a1ffe9e115fcff'),
+ ('VkImage',
+  6378368,
+  'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc',
+  '8b8c24dc0000008988a4000000c780a0000000564b36345f5e81c4c8000000c3'),
+ ('VkImage', 6378347, '5f5e81c4c8000000', 'e910000000909090'),
+ ('VkImage',
+  6378832,
+  'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc',
+  '31c081baa0000000564b363475068b82a400000089443e04e93b572f00'),
+ ('VkImage', 9481376, 'c7443e0400000000', 'e9aba8d0ff909090'),
+ ('VkPipeline',
+  9470816,
+  'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc',
+  '83c40c8b8c240c010000898f548e0000c787508e0000564b503431c0e97bffffff'),
+ ('VkPipeline', 9470711, '83c40c33c0', 'e964000000'),
+ ('VkPipeline',
+  9470864,
+  'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc',
+  '31c981bbd48e0000564b503475068b8bd88e000051ffb390000000e932410000'),
+ ('VkPipeline', 9487578, '6a00ffb390000000', 'e9b1beffff909090'),
+ ('VkPipeline',
+  9470912,
+  'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc',
+  '31d281bb508e0000564b503475068b93548e00006a005251e9fb120000'),
+ ('VkPipeline', 9475795, '6a006a0051', 'e9e8ecffff'),
+ ('VkBuffer / GetResource',
+  9478944,
+  'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc',
+  '8b873c3900008981a4000000c781a0000000564b36348b8738390000e9e7fdffff'),
+ ('VkBuffer / GetResource', 9478434, '8b8738390000', 'e9f901000090'),
+ ('VkBuffer / GetResource',
+  9478992,
+  'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc',
+  '5031c081bc2410010000564b363475078b84241401000089460458e98a200000'),
+ ('VkBuffer / GetResource', 9487347, 'c7460400000000', 'e958dfffff9090'),
+ ('VkBuffer / GetResource',
+  9479040,
+  'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc',
+  '8b8b103900008b4411048987a4000000c787a0000000564b3634e9cc070000'),
+ ('VkBuffer / GetResource', 9481061, '8b8b10390000', 'e916f8ffff90'))
+
+
 def build(original):
     digest = hashlib.sha256(original).hexdigest()
     if digest == SOURCE_SHA256:
@@ -348,8 +398,10 @@ def build(original):
         renderer, loader, patches, expected = 0x59ae8c, 0xad6a00, PATCHES_117, PATCHED_SHA256_117
     elif digest == SOURCE_SHA256_118:
         renderer, loader, patches, expected = 0x5bde8c, 0xcd13e0, PATCHES_118, PATCHED_SHA256_118
+    elif digest == SOURCE_SHA256_119:
+        renderer, loader, patches, expected = 0x5c3dbc, 0xd5c1e0, PATCHES_119, PATCHED_SHA256_119
     else:
-        raise ValueError("unsupported TTWVR.dll; need the exact original 1.1.3, 1.1.4, 1.1.5, 1.1.6, 1.1.7 or 1.1.8 archive build")
+        raise ValueError("unsupported TTWVR.dll; need the exact original 1.1.3, 1.1.4, 1.1.5, 1.1.6, 1.1.7, 1.1.8 or 1.1.9 archive build")
     result = bytearray(original)
     changes = [("Bundled DXVK", renderer, BEFORE, AFTER),
                ("Wine Vulkan lookup", loader, LOADER_BEFORE, LOADER_AFTER)]

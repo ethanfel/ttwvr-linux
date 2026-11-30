@@ -40,7 +40,7 @@ The tool deliberately refuses to overwrite an existing deployment.
 1. Close Fallout and Fluorine.
 2. Keep your old prefix, rollback records and current settings backed up.
 3. Run the recorded rollback above.
-4. Move the retained, disabled **TTWVR Linux 1.1.8**, **1.1.7**, **1.1.6**, **1.1.5**, **1.1.4** or **1.1.3** mod folder outside `instance/mods`.
+4. Move the retained, disabled **TTWVR Linux 1.1.9**, **1.1.8**, **1.1.7**, **1.1.6**, **1.1.5**, **1.1.4** or **1.1.3** mod folder outside `instance/mods`.
 5. Install and enable the complete supported **original TTWVR** mod in the VR profile.
 6. Add a fresh output path to setup.json, for example `"fixes": "linux-fixes-new"`.
 7. Run `check`, then `apply`, following [the installation guide](installation.md#4-check-and-apply).
@@ -59,3 +59,5 @@ python3 tools/setup_linux.py prepare setup.json
 This downloads/verifies the shader compilers and builds the patched renderer without activating the VR patch. Later, `apply` reuses that verified cache. Close the game and manager before `apply`.
 
 [What the patch changes](linux-fixes.md) · [Optional local build inputs](configuration.md#reuse-local-build-dependencies)
+
+For TTWVR 1.1.9, the tested baseline is **Ray Tracing Off**, **Frame Gen Off**, and **Fov Render 0% (Off)**. The archive defaults enable the latter two; change them in VR Settings for this baseline. Their Linux behavior has not been validated. Update addons separately, including any addon that replaces `NVSE/Plugins/TTWVR/TTWVR.dat`: this resource pack changed in 1.1.9.

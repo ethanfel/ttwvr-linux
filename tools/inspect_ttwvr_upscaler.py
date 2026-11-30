@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Ethanfel and contributors
 # SPDX-License-Identifier: GPL-3.0-only
-"""Read TTWVR 1.1.3/1.1.4/1.1.5/1.1.6/1.1.7/1.1.8 upscaler counters from a specified Linux/Wine process.
+"""Read TTWVR 1.1.3/1.1.4/1.1.5/1.1.6/1.1.7/1.1.8/1.1.9 upscaler counters from a specified Linux/Wine process.
 
 Read-only diagnostic. These are the original status-panel counters, not proof
 of valid or fresh pixels. Capture both eyes and test motion separately.
@@ -53,7 +53,32 @@ RVA_118 = {26838960: 30795608,
  27185900: 31145644,
  27186756: 31146500,
  28445720: 32405464}
-SUPPORTED |= BUILD_114 | BUILD_115 | BUILD_116 | BUILD_117 | BUILD_118
+# 1.1.9 globals independently mapped from instruction references.
+BUILD_119 = {'3e9b583ac65dfbfe17b1d01ab4275ac2c79ca0fdcdeeb3b7ab467c9bd8784554', 'b5340e6c569d4105ea5af8bdb17b4581f0f7dafc0c53dccd5ad91175f0b7027b', '312423a1d4c8cef7ad0255b1b8d7ba0a4e66096813097dc3885d1e35e503413c', '1cffc5d2387d9745cfb5fd52512071bb5b58533e39be7d79ca3a5813d876624d'}
+RVA_119 = {26838960: 31379992,
+ 26838961: 31379993,
+ 26838964: 31379996,
+ 26838968: 31380000,
+ 26838972: 31380004,
+ 26838976: 31380008,
+ 26839080: 31380112,
+ 26839088: 31380120,
+ 26839089: 31380121,
+ 26840658: 31381906,
+ 27043008: 31584288,
+ 27043012: 31584292,
+ 27043016: 31584296,
+ 27043020: 31584300,
+ 27043024: 31584304,
+ 27043080: 31584360,
+ 27043844: 31590632,
+ 27044360: 31590636,
+ 27044364: 31590656,
+ 27044384: 31590660,
+ 27185900: 31730748,
+ 27186756: 31731604,
+ 28445720: 32990568}
+SUPPORTED |= BUILD_114 | BUILD_115 | BUILD_116 | BUILD_117 | BUILD_118 | BUILD_119
 # Independently checked against the supplied 1.1.3 status formatter.
 COUNTERS = {
     "render_width": 0x19987B4, "render_height": 0x19987B8,
@@ -90,7 +115,7 @@ def inspect(pid):
     fd = os.open(proc / "mem", os.O_RDONLY)
     try:
         def read(rva, size):
-            data = os.pread(fd, size, base + (RVA_118[rva] if digest in BUILD_118 else rva + shift))
+            data = os.pread(fd, size, base + (RVA_119[rva] if digest in BUILD_119 else RVA_118[rva] if digest in BUILD_118 else rva + shift))
             if len(data) != size:
                 raise ValueError("short process-memory read")
             return data
