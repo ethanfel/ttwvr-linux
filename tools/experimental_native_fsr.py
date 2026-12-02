@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Ethanfel and contributors
 # SPDX-License-Identifier: GPL-3.0-only
-"""Create an EXPERIMENTAL TTWVR 1.1.3/1.1.4/1.1.5/1.1.6/1.1.7/1.1.8/1.1.9 native-Vulkan-FSR candidate.
+"""Create an EXPERIMENTAL TTWVR 1.1.3/1.1.4/1.1.5/1.1.6/1.1.7/1.1.8/1.1.9/1.2 native-Vulkan-FSR candidate.
 
 Reads only the exact original DLL, writes a NEW file, and never installs it.
 Includes bundled-DXVK activation, Wine Vulkan lookup, missing FSR startup,
@@ -384,6 +384,57 @@ PATCHES_119 = (('Initialize embedded Vulkan FSR', 6133303, 'e875eea4ff', 'e904ea
  ('VkBuffer / GetResource', 9481061, '8b8b10390000', 'e916f8ffff90'))
 
 
+# 1.2 (Dec 1 build; archive named TTWVR1.1.2 (2).zip).
+# Instructions, relative branches, padding and state references independently verified.
+SOURCE_SHA256_120 = '31625212d1d9e9a70f427d18435bdc1cf38b7f7c6c5079795f9b21b3fdfc6950'
+PATCHED_SHA256_120 = 'a5198b0e839f2f718407415bac67b744e5d5ea930680bb218e680efabab1f6f4'
+PATCHES_120 = (('Initialize embedded Vulkan FSR', 6310855, 'e8c53aa2ff', 'e934f90300'),
+ ('FSR startup trampoline',
+  6571264,
+  'cccccccccccccccccccccccccccccccccccccccccccccccccccccc',
+  'e8bbacffffe800000000598881565e8001e87b419effe9b106fcff'),
+ ('VkImage',
+  6559808,
+  'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc',
+  '8b8c24dc0000008988a4000000c780a0000000564b36345f5e81c4c8000000c3'),
+ ('VkImage', 6559787, '5f5e81c4c8000000', 'e910000000909090'),
+ ('VkImage',
+  6560272,
+  'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc',
+  '31c081baa0000000564b363475068b82a400000089443e04e9fb013000'),
+ ('VkImage', 9706528, 'c7443e0400000000', 'e9ebfdcfff909090'),
+ ('VkPipeline',
+  9695968,
+  'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc',
+  '83c40c8b8c240c010000898f548e0000c787508e0000564b503431c0e97bffffff'),
+ ('VkPipeline', 9695863, '83c40c33c0', 'e964000000'),
+ ('VkPipeline',
+  9696016,
+  'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc',
+  '31c981bbd48e0000564b503475068b8bd88e000051ffb390000000e932410000'),
+ ('VkPipeline', 9712730, '6a00ffb390000000', 'e9b1beffff909090'),
+ ('VkPipeline',
+  9696064,
+  'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc',
+  '31d281bb508e0000564b503475068b93548e00006a005251e9fb120000'),
+ ('VkPipeline', 9700947, '6a006a0051', 'e9e8ecffff'),
+ ('VkBuffer / GetResource',
+  9704096,
+  'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc',
+  '8b873c3900008981a4000000c781a0000000564b36348b8738390000e9e7fdffff'),
+ ('VkBuffer / GetResource', 9703586, '8b8738390000', 'e9f901000090'),
+ ('VkBuffer / GetResource',
+  9704144,
+  'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc',
+  '5031c081bc2410010000564b363475078b84241401000089460458e98a200000'),
+ ('VkBuffer / GetResource', 9712499, 'c7460400000000', 'e958dfffff9090'),
+ ('VkBuffer / GetResource',
+  9704192,
+  'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc',
+  '8b8b103900008b4411048987a4000000c787a0000000564b3634e9cc070000'),
+ ('VkBuffer / GetResource', 9706213, '8b8b10390000', 'e916f8ffff90'))
+
+
 def build(original):
     digest = hashlib.sha256(original).hexdigest()
     if digest == SOURCE_SHA256:
@@ -400,8 +451,10 @@ def build(original):
         renderer, loader, patches, expected = 0x5bde8c, 0xcd13e0, PATCHES_118, PATCHED_SHA256_118
     elif digest == SOURCE_SHA256_119:
         renderer, loader, patches, expected = 0x5c3dbc, 0xd5c1e0, PATCHES_119, PATCHED_SHA256_119
+    elif digest == SOURCE_SHA256_120:
+        renderer, loader, patches, expected = 0x5ee85c, 0xdb5df0, PATCHES_120, PATCHED_SHA256_120
     else:
-        raise ValueError("unsupported TTWVR.dll; need the exact original 1.1.3, 1.1.4, 1.1.5, 1.1.6, 1.1.7, 1.1.8 or 1.1.9 archive build")
+        raise ValueError("unsupported TTWVR.dll; need the exact original 1.1.3, 1.1.4, 1.1.5, 1.1.6, 1.1.7, 1.1.8, 1.1.9 or 1.2 archive build")
     result = bytearray(original)
     changes = [("Bundled DXVK", renderer, BEFORE, AFTER),
                ("Wine Vulkan lookup", loader, LOADER_BEFORE, LOADER_AFTER)]

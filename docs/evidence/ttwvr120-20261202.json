@@ -1,0 +1,544 @@
+{
+  "archive": {
+    "source": "/media/unraid/davinci/tales_2_w/downloads/TTWVR1.1.2 (2).zip",
+    "copied_archive": "/media/p5/tales_2_wasteland/downloads/TTWVR1.1.2 (2).zip",
+    "sha256": "19cbc89f2d70a3c825c1b2acc9d479c1a1efc953399dbd27c245ec1b87ae1418",
+    "user_requested_duplicate": "(2)",
+    "bytes": 351719290
+  },
+  "reported_game_version": "1.2",
+  "build_id": "A5B314F9",
+  "compiled": "2026-12-01 16:36:35",
+  "patches": [
+    {
+      "mode": "dlss",
+      "sha256": "a965327c208a9cb5e47a8df6476078e72df24ca9c775f21574d390007e0c16e4",
+      "changed_bytes": 22,
+      "patches": [
+        {
+          "name": "renderer",
+          "rva": "0x5ef45c",
+          "offset": "0x5ee85c",
+          "before": "0f8589010000",
+          "after": "909090909090"
+        },
+        {
+          "name": "Wine Vulkan lookup",
+          "rva": "0xdb6df0",
+          "offset": "0xdb5df0",
+          "before": "760075006c006b0061006e002d0031002e0064006c006c000000000000000000",
+          "after": "770069006e006500760075006c006b0061006e002e0064006c006c0000000000"
+        },
+        {
+          "name": "shared output",
+          "rva": "0x604775",
+          "offset": "0x603b75",
+          "before": "ffd0",
+          "after": "31c0"
+        }
+      ],
+      "relocation_overlap": false
+    },
+    {
+      "mode": "fsr",
+      "sha256": "a5198b0e839f2f718407415bac67b744e5d5ea930680bb218e680efabab1f6f4",
+      "changed_bytes": 354,
+      "patches": [
+        {
+          "name": "renderer",
+          "rva": "0x5ef45c",
+          "offset": "0x5ee85c",
+          "before": "0f8589010000",
+          "after": "909090909090"
+        },
+        {
+          "name": "Wine Vulkan lookup",
+          "rva": "0xdb6df0",
+          "offset": "0xdb5df0",
+          "before": "760075006c006b0061006e002d0031002e0064006c006c000000000000000000",
+          "after": "770069006e006500760075006c006b0061006e002e0064006c006c0000000000"
+        },
+        {
+          "name": "Initialize embedded Vulkan FSR",
+          "rva": "0x604bc7",
+          "offset": "0x603fc7",
+          "before": "e8c53aa2ff",
+          "after": "e934f90300"
+        },
+        {
+          "name": "FSR startup trampoline",
+          "rva": "0x644500",
+          "offset": "0x643900",
+          "before": "cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "after": "e8bbacffffe800000000598881565e8001e87b419effe9b106fcff"
+        },
+        {
+          "name": "VkImage",
+          "rva": "0x641840",
+          "offset": "0x640c40",
+          "before": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "after": "8b8c24dc0000008988a4000000c780a0000000564b36345f5e81c4c8000000c3"
+        },
+        {
+          "name": "VkImage",
+          "rva": "0x64182b",
+          "offset": "0x640c2b",
+          "before": "5f5e81c4c8000000",
+          "after": "e910000000909090"
+        },
+        {
+          "name": "VkImage",
+          "rva": "0x641a10",
+          "offset": "0x640e10",
+          "before": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "after": "31c081baa0000000564b363475068b82a400000089443e04e9fb013000"
+        },
+        {
+          "name": "VkImage",
+          "rva": "0x941c20",
+          "offset": "0x941020",
+          "before": "c7443e0400000000",
+          "after": "e9ebfdcfff909090"
+        },
+        {
+          "name": "VkPipeline",
+          "rva": "0x93f2e0",
+          "offset": "0x93e6e0",
+          "before": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "after": "83c40c8b8c240c010000898f548e0000c787508e0000564b503431c0e97bffffff"
+        },
+        {
+          "name": "VkPipeline",
+          "rva": "0x93f277",
+          "offset": "0x93e677",
+          "before": "83c40c33c0",
+          "after": "e964000000"
+        },
+        {
+          "name": "VkPipeline",
+          "rva": "0x93f310",
+          "offset": "0x93e710",
+          "before": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "after": "31c981bbd48e0000564b503475068b8bd88e000051ffb390000000e932410000"
+        },
+        {
+          "name": "VkPipeline",
+          "rva": "0x94345a",
+          "offset": "0x94285a",
+          "before": "6a00ffb390000000",
+          "after": "e9b1beffff909090"
+        },
+        {
+          "name": "VkPipeline",
+          "rva": "0x93f340",
+          "offset": "0x93e740",
+          "before": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "after": "31d281bb508e0000564b503475068b93548e00006a005251e9fb120000"
+        },
+        {
+          "name": "VkPipeline",
+          "rva": "0x940653",
+          "offset": "0x93fa53",
+          "before": "6a006a0051",
+          "after": "e9e8ecffff"
+        },
+        {
+          "name": "VkBuffer / GetResource",
+          "rva": "0x9412a0",
+          "offset": "0x9406a0",
+          "before": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "after": "8b873c3900008981a4000000c781a0000000564b36348b8738390000e9e7fdffff"
+        },
+        {
+          "name": "VkBuffer / GetResource",
+          "rva": "0x9410a2",
+          "offset": "0x9404a2",
+          "before": "8b8738390000",
+          "after": "e9f901000090"
+        },
+        {
+          "name": "VkBuffer / GetResource",
+          "rva": "0x9412d0",
+          "offset": "0x9406d0",
+          "before": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "after": "5031c081bc2410010000564b363475078b84241401000089460458e98a200000"
+        },
+        {
+          "name": "VkBuffer / GetResource",
+          "rva": "0x943373",
+          "offset": "0x942773",
+          "before": "c7460400000000",
+          "after": "e958dfffff9090"
+        },
+        {
+          "name": "VkBuffer / GetResource",
+          "rva": "0x941300",
+          "offset": "0x940700",
+          "before": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "after": "8b8b103900008b4411048987a4000000c787a0000000564b3634e9cc070000"
+        },
+        {
+          "name": "VkBuffer / GetResource",
+          "rva": "0x941ae5",
+          "offset": "0x940ee5",
+          "before": "8b8b10390000",
+          "after": "e916f8ffff90"
+        }
+      ],
+      "relocation_overlap": false
+    },
+    {
+      "mode": "combined",
+      "sha256": "1b208884eacb75c316357a6fca572d2670a6a596e63fe7a32bf8d9e4d79162d6",
+      "changed_bytes": 356,
+      "patches": [
+        {
+          "name": "renderer",
+          "rva": "0x5ef45c",
+          "offset": "0x5ee85c",
+          "before": "0f8589010000",
+          "after": "909090909090"
+        },
+        {
+          "name": "Wine Vulkan lookup",
+          "rva": "0xdb6df0",
+          "offset": "0xdb5df0",
+          "before": "760075006c006b0061006e002d0031002e0064006c006c000000000000000000",
+          "after": "770069006e006500760075006c006b0061006e002e0064006c006c0000000000"
+        },
+        {
+          "name": "shared output",
+          "rva": "0x604775",
+          "offset": "0x603b75",
+          "before": "ffd0",
+          "after": "31c0"
+        },
+        {
+          "name": "Initialize embedded Vulkan FSR",
+          "rva": "0x604bc7",
+          "offset": "0x603fc7",
+          "before": "e8c53aa2ff",
+          "after": "e934f90300"
+        },
+        {
+          "name": "FSR startup trampoline",
+          "rva": "0x644500",
+          "offset": "0x643900",
+          "before": "cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "after": "e8bbacffffe800000000598881565e8001e87b419effe9b106fcff"
+        },
+        {
+          "name": "VkImage",
+          "rva": "0x641840",
+          "offset": "0x640c40",
+          "before": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "after": "8b8c24dc0000008988a4000000c780a0000000564b36345f5e81c4c8000000c3"
+        },
+        {
+          "name": "VkImage",
+          "rva": "0x64182b",
+          "offset": "0x640c2b",
+          "before": "5f5e81c4c8000000",
+          "after": "e910000000909090"
+        },
+        {
+          "name": "VkImage",
+          "rva": "0x641a10",
+          "offset": "0x640e10",
+          "before": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "after": "31c081baa0000000564b363475068b82a400000089443e04e9fb013000"
+        },
+        {
+          "name": "VkImage",
+          "rva": "0x941c20",
+          "offset": "0x941020",
+          "before": "c7443e0400000000",
+          "after": "e9ebfdcfff909090"
+        },
+        {
+          "name": "VkPipeline",
+          "rva": "0x93f2e0",
+          "offset": "0x93e6e0",
+          "before": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "after": "83c40c8b8c240c010000898f548e0000c787508e0000564b503431c0e97bffffff"
+        },
+        {
+          "name": "VkPipeline",
+          "rva": "0x93f277",
+          "offset": "0x93e677",
+          "before": "83c40c33c0",
+          "after": "e964000000"
+        },
+        {
+          "name": "VkPipeline",
+          "rva": "0x93f310",
+          "offset": "0x93e710",
+          "before": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "after": "31c981bbd48e0000564b503475068b8bd88e000051ffb390000000e932410000"
+        },
+        {
+          "name": "VkPipeline",
+          "rva": "0x94345a",
+          "offset": "0x94285a",
+          "before": "6a00ffb390000000",
+          "after": "e9b1beffff909090"
+        },
+        {
+          "name": "VkPipeline",
+          "rva": "0x93f340",
+          "offset": "0x93e740",
+          "before": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "after": "31d281bb508e0000564b503475068b93548e00006a005251e9fb120000"
+        },
+        {
+          "name": "VkPipeline",
+          "rva": "0x940653",
+          "offset": "0x93fa53",
+          "before": "6a006a0051",
+          "after": "e9e8ecffff"
+        },
+        {
+          "name": "VkBuffer / GetResource",
+          "rva": "0x9412a0",
+          "offset": "0x9406a0",
+          "before": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "after": "8b873c3900008981a4000000c781a0000000564b36348b8738390000e9e7fdffff"
+        },
+        {
+          "name": "VkBuffer / GetResource",
+          "rva": "0x9410a2",
+          "offset": "0x9404a2",
+          "before": "8b8738390000",
+          "after": "e9f901000090"
+        },
+        {
+          "name": "VkBuffer / GetResource",
+          "rva": "0x9412d0",
+          "offset": "0x9406d0",
+          "before": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "after": "5031c081bc2410010000564b363475078b84241401000089460458e98a200000"
+        },
+        {
+          "name": "VkBuffer / GetResource",
+          "rva": "0x943373",
+          "offset": "0x942773",
+          "before": "c7460400000000",
+          "after": "e958dfffff9090"
+        },
+        {
+          "name": "VkBuffer / GetResource",
+          "rva": "0x941300",
+          "offset": "0x940700",
+          "before": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "after": "8b8b103900008b4411048987a4000000c787a0000000564b3634e9cc070000"
+        },
+        {
+          "name": "VkBuffer / GetResource",
+          "rva": "0x941ae5",
+          "offset": "0x940ee5",
+          "before": "8b8b10390000",
+          "after": "e916f8ffff90"
+        }
+      ],
+      "relocation_overlap": false
+    }
+  ],
+  "stereo_checks": [
+    {
+      "mode": "120-dlss-200-school",
+      "eye": 0,
+      "frames": [
+        1560,
+        1561
+      ],
+      "dimensions": [
+        5888,
+        4416
+      ],
+      "consecutive_change_fraction": 0.3690871663565296,
+      "center_std": 35.29767781369255,
+      "translation_change_fraction": 0.9974629066241336,
+      "pose_delta_x": 0.2
+    },
+    {
+      "mode": "120-dlss-200-school",
+      "eye": 1,
+      "frames": [
+        1560,
+        1561
+      ],
+      "dimensions": [
+        5888,
+        4416
+      ],
+      "consecutive_change_fraction": 0.3682774794349598,
+      "center_std": 35.21932688183078,
+      "translation_change_fraction": 0.9971576923834279,
+      "pose_delta_x": 0.2
+    },
+    {
+      "mode": "120-fsr-100-school",
+      "eye": 0,
+      "frames": [
+        2100,
+        2101
+      ],
+      "dimensions": [
+        2944,
+        2208
+      ],
+      "consecutive_change_fraction": 0.27912396128701955,
+      "center_std": 36.34886958170522,
+      "translation_change_fraction": 0.9989809782608695,
+      "pose_delta_x": 0.2
+    },
+    {
+      "mode": "120-fsr-100-school",
+      "eye": 1,
+      "frames": [
+        2100,
+        2101
+      ],
+      "dimensions": [
+        2944,
+        2208
+      ],
+      "consecutive_change_fraction": 0.27848091918714557,
+      "center_std": 36.29413865549968,
+      "translation_change_fraction": 0.9989046747006931,
+      "pose_delta_x": 0.2
+    }
+  ],
+  "dlss": {
+    "first": {
+      "pid": 3543713,
+      "ttwvr_sha256": "1b208884eacb75c316357a6fca572d2670a6a596e63fe7a32bf8d9e4d79162d6",
+      "notice": "non-atomic status counters; pixels require separate validation",
+      "render_width": 2944,
+      "render_height": 2208,
+      "output_width": 5888,
+      "output_height": 4416,
+      "posted": 1520,
+      "shown": 1518,
+      "not_produced": 1,
+      "slot_busy": 0,
+      "resets": 1,
+      "worker_posts": 1520,
+      "legacy_posts": 0,
+      "ready_when_shown": 1514,
+      "show_checks": 1518,
+      "upscaler": 1,
+      "native_fsr_frames_since_status_reset": 0,
+      "helper_mode_label": "DLSS",
+      "copy_refused": false,
+      "direct_output_capability": false,
+      "direct_output_active": false,
+      "native_fsr_enabled": true,
+      "native_fsr_failed": false,
+      "native_fsr_initialized": true,
+      "fsr_fp16_allowed": true,
+      "native_fsr_active": false
+    },
+    "second": {
+      "pid": 3543713,
+      "ttwvr_sha256": "1b208884eacb75c316357a6fca572d2670a6a596e63fe7a32bf8d9e4d79162d6",
+      "notice": "non-atomic status counters; pixels require separate validation",
+      "render_width": 2944,
+      "render_height": 2208,
+      "output_width": 5888,
+      "output_height": 4416,
+      "posted": 1661,
+      "shown": 1659,
+      "not_produced": 1,
+      "slot_busy": 0,
+      "resets": 1,
+      "worker_posts": 1661,
+      "legacy_posts": 0,
+      "ready_when_shown": 1655,
+      "show_checks": 1659,
+      "upscaler": 1,
+      "native_fsr_frames_since_status_reset": 0,
+      "helper_mode_label": "DLSS",
+      "copy_refused": false,
+      "direct_output_capability": false,
+      "direct_output_active": false,
+      "native_fsr_enabled": true,
+      "native_fsr_failed": false,
+      "native_fsr_initialized": true,
+      "fsr_fp16_allowed": true,
+      "native_fsr_active": false
+    }
+  },
+  "fsr": {
+    "first": {
+      "pid": 3548263,
+      "ttwvr_sha256": "1b208884eacb75c316357a6fca572d2670a6a596e63fe7a32bf8d9e4d79162d6",
+      "notice": "non-atomic status counters; pixels require separate validation",
+      "render_width": 1984,
+      "render_height": 1488,
+      "output_width": 2944,
+      "output_height": 2208,
+      "posted": 2025,
+      "shown": 2024,
+      "not_produced": 0,
+      "slot_busy": 0,
+      "resets": 1,
+      "worker_posts": 2025,
+      "legacy_posts": 0,
+      "ready_when_shown": 2024,
+      "show_checks": 2024,
+      "upscaler": 2,
+      "native_fsr_frames_since_status_reset": 2025,
+      "helper_mode_label": "DLSS",
+      "copy_refused": false,
+      "direct_output_capability": false,
+      "direct_output_active": false,
+      "native_fsr_enabled": true,
+      "native_fsr_failed": false,
+      "native_fsr_initialized": true,
+      "fsr_fp16_allowed": true,
+      "native_fsr_active": true
+    },
+    "second": {
+      "pid": 3548263,
+      "ttwvr_sha256": "1b208884eacb75c316357a6fca572d2670a6a596e63fe7a32bf8d9e4d79162d6",
+      "notice": "non-atomic status counters; pixels require separate validation",
+      "render_width": 1984,
+      "render_height": 1488,
+      "output_width": 2944,
+      "output_height": 2208,
+      "posted": 2111,
+      "shown": 2110,
+      "not_produced": 0,
+      "slot_busy": 0,
+      "resets": 1,
+      "worker_posts": 2111,
+      "legacy_posts": 0,
+      "ready_when_shown": 2110,
+      "show_checks": 2110,
+      "upscaler": 2,
+      "native_fsr_frames_since_status_reset": 2111,
+      "helper_mode_label": "DLSS",
+      "copy_refused": false,
+      "direct_output_capability": false,
+      "direct_output_active": false,
+      "native_fsr_enabled": true,
+      "native_fsr_failed": false,
+      "native_fsr_initialized": true,
+      "fsr_fp16_allowed": true,
+      "native_fsr_active": true
+    }
+  },
+  "tests": {
+    "installer_launcher": {
+      "passed": 44,
+      "skipped": 1
+    },
+    "exact_patch_outputs": 24,
+    "holster_monitor": 12
+  },
+  "physical_headset": "not tested for 1.2",
+  "optional_rt": "DXR/Ray Reconstruction initialized, stereo capture obtained, 2655 eye jobs with zero refused in final interval; 1.02 ms helper GPU per eye reported",
+  "optional_fg": "shared images and threaded presenter initialized; separate generated-frame counters not captured for 1.2, so 1.1.9 generation/latency conclusions are not revalidated",
+  "holster_logger": "guarded mapping and live read at 69.99 world units/m verified; physical body/holster behavior not tested"
+}

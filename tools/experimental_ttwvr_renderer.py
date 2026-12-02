@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Ethanfel and contributors
 # SPDX-License-Identifier: GPL-3.0-only
-"""Create an EXPERIMENTAL TTWVR 1.1.0/1.1.3/1.1.4/1.1.5/1.1.6/1.1.7/1.1.8/1.1.9 copy that loads its bundled DXVK.
+"""Create an EXPERIMENTAL TTWVR 1.1.0/1.1.3/1.1.4/1.1.5/1.1.6/1.1.7/1.1.8/1.1.9/1.2 copy that loads its bundled DXVK.
 
 This bypasses only the stock-DXVK detection return. It is not a proven
 performance fix. Keep the original, test with a launch-scoped overlay, and
@@ -15,6 +15,8 @@ from pathlib import Path
 
 # Exact original DLL hashes; offsets independently checked in each build.
 BUILDS = {
+    '31625212d1d9e9a70f427d18435bdc1cf38b7f7c6c5079795f9b21b3fdfc6950':
+        ("1.2", 0x5ee85c, 0x5ef45c, 0xdb5df0),
     '1cffc5d2387d9745cfb5fd52512071bb5b58533e39be7d79ca3a5813d876624d':
         ("1.1.9", 0x5c3dbc, 0x5c49bc, 0xd5c1e0),
     '34a4e692927e331e317be993e5a73c17695634a5442e7f85bd9b3ce547c7ff0d':

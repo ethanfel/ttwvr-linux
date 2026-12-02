@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Ethanfel and contributors
 # SPDX-License-Identifier: GPL-3.0-only
-"""Build an isolated TTWVR 1.1.3/1.1.4/1.1.5/1.1.6/1.1.7/1.1.8/1.1.9 author-DLSS compatibility candidate.
+"""Build an isolated TTWVR 1.1.3/1.1.4/1.1.5/1.1.6/1.1.7/1.1.8/1.1.9/1.2 author-DLSS compatibility candidate.
 
 Accepts only the exact original plugin. Includes bundled-renderer activation,
 Wine Vulkan lookup and full-size shared output instead of unavailable direct
@@ -15,7 +15,7 @@ import json
 from pathlib import Path
 
 from experimental_ttwvr_renderer import BEFORE, AFTER, LOADER_BEFORE, LOADER_AFTER
-from experimental_native_fsr import SOURCE_SHA256, SOURCE_SHA256_114, SOURCE_SHA256_115, SOURCE_SHA256_116, SOURCE_SHA256_117, SOURCE_SHA256_118, SOURCE_SHA256_119, build as build_native_fsr
+from experimental_native_fsr import SOURCE_SHA256, SOURCE_SHA256_114, SOURCE_SHA256_115, SOURCE_SHA256_116, SOURCE_SHA256_117, SOURCE_SHA256_118, SOURCE_SHA256_119, SOURCE_SHA256_120, build as build_native_fsr
 
 # This indirect capability query is a two-byte instruction with no relocation.
 # Preserve the later absolute-address store and its existing relocation entry.
@@ -30,6 +30,9 @@ EXPECTED_DLSS_SHA256 = '8384261c4b5fafd90a7fe860ccb7e1e24953a653c2fdbeafb8bd46ab
 # Exact-build renderer/loader/capability locations; see the versioned audits.
 # The capability instructions are outside PE relocation entries.
 BUILDS = {
+    SOURCE_SHA256_120: (0x5ee85c, 0xdb5df0, 0x603b75,
+                        'a965327c208a9cb5e47a8df6476078e72df24ca9c775f21574d390007e0c16e4',
+                        '1b208884eacb75c316357a6fca572d2670a6a596e63fe7a32bf8d9e4d79162d6'),
     SOURCE_SHA256_119: (0x5c3dbc, 0xd5c1e0, 0x5d85e5,
                         '312423a1d4c8cef7ad0255b1b8d7ba0a4e66096813097dc3885d1e35e503413c',
                         'b5340e6c569d4105ea5af8bdb17b4581f0f7dafc0c53dccd5ad91175f0b7027b'),
@@ -56,7 +59,7 @@ BUILDS = {
 def build(original, native_fsr=False):
     digest = hashlib.sha256(original).hexdigest()
     if digest not in BUILDS:
-        raise ValueError('need the exact original TTWVR 1.1.3, 1.1.4, 1.1.5, 1.1.6, 1.1.7, 1.1.8 or 1.1.9 plugin')
+        raise ValueError('need the exact original TTWVR 1.1.3, 1.1.4, 1.1.5, 1.1.6, 1.1.7, 1.1.8, 1.1.9 or 1.2 plugin')
     renderer, loader, capability, dlss_hash, combined_hash = BUILDS[digest]
     if native_fsr:
         result = build_native_fsr(original)
