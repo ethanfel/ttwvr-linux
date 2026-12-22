@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Ethanfel and contributors
 # SPDX-License-Identifier: GPL-3.0-only
-"""Build an isolated TTWVR 1.1.3/1.1.4/1.1.5/1.1.6/1.1.7/1.1.8/1.1.9/1.2 author-DLSS compatibility candidate.
+"""Build an isolated TTWVR 1.1.3/1.1.4/1.1.5/1.1.6/1.1.7/1.1.8/1.1.9/1.2/1.3.4 author-DLSS compatibility candidate.
 
 Accepts only the exact original plugin. Includes bundled-renderer activation,
 Wine Vulkan lookup and full-size shared output instead of unavailable direct
 headset-image output. --native-fsr adds the independently verified Vulkan FSR
 repairs. Requires the launch-scoped opaque-fence DXVK patch as well.
+TTWVR 1.3.4 has its own Wine support, including Vulkan FSR; one build serves both
+modes and keeps the author's FSR path when Upscaler=FSR is selected at startup.
 Never installs or overwrites a DLL; no vendor binaries are distributed.
 """
 import argparse
@@ -56,10 +58,37 @@ BUILDS = {
 }
 
 
+# 1.3.4 looks up winevulkan.dll and builds Vulkan FSR in the game under Wine.
+# File offset, original bytes, replacement; relocated address fields keep their place.
+SOURCE_SHA256_134 = '06987f465a103dece6ea6664d0e2888df1818ae4f8ec6a042122d217c132820b'
+PATCHED_SHA256_134 = 'd2276b6b7f96e3ce0e0c55a3fd88a82c440ec039c1bba33f52ecf5c677e80a6d'
+PATCHES_134 = (
+    # Load the bundled renderer although Proton's d3d9 is DXVK as well.
+    (0x3d8eaa, '0f8512010000', '909090909090'),
+    # Take the author's Wine path for FSR only. DLSS uses the helper process and
+    # the three shared pictures of the Windows path.
+    (0x3ff7e5, 'e81600f1ff84c0743cc6059c41d21101c705e828d21102000000',
+               '48909090909090909090a29c41d2119090a37004db1085c0742b'),
+    # Full-size shared output instead of direct headset images.
+    (0x3ff83c, 'ffd0', '31c0'),
+)
+BUILDS[SOURCE_SHA256_134] = PATCHES_134
+
+
 def build(original, native_fsr=False):
     digest = hashlib.sha256(original).hexdigest()
     if digest not in BUILDS:
-        raise ValueError('need the exact original TTWVR 1.1.3, 1.1.4, 1.1.5, 1.1.6, 1.1.7, 1.1.8, 1.1.9 or 1.2 plugin')
+        raise ValueError('need the exact original TTWVR 1.1.3, 1.1.4, 1.1.5, 1.1.6, 1.1.7, 1.1.8, 1.1.9, 1.2 or 1.3.4 plugin')
+    if digest == SOURCE_SHA256_134:
+        result = bytearray(original)
+        for offset, old, new in PATCHES_134:
+            old, new = bytes.fromhex(old), bytes.fromhex(new)
+            if len(old) != len(new) or result[offset:offset+len(old)] != old:
+                raise ValueError('unexpected TTWVR 1.3.4 bytes')
+            result[offset:offset+len(old)] = new
+        if hashlib.sha256(result).hexdigest() != PATCHED_SHA256_134:
+            raise ValueError('unexpected output hash')
+        return result
     renderer, loader, capability, dlss_hash, combined_hash = BUILDS[digest]
     if native_fsr:
         result = build_native_fsr(original)
